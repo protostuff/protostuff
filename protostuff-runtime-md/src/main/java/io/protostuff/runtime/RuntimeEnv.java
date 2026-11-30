@@ -163,7 +163,7 @@ public final class RuntimeEnv
 
         if (newInstanceFromObjectInputStream != null)
         {
-            newInstanceFromObjectInputStream.setAccessible(true);
+            ReflectAccessor.setAccessible(newInstanceFromObjectInputStream);
             newInstanceFromObjectStreamClass = null;
             objectConstructorId = -1;
             android43 = false;
@@ -267,7 +267,7 @@ public final class RuntimeEnv
 
             Method mcid43 = java.io.ObjectStreamClass.class.getDeclaredMethod(
                     "getConstructorId", Class.class);
-            mcid43.setAccessible(true);
+            ReflectAccessor.setAccessible(mcid43);
             holder[0] = (Number) mcid43.invoke(null, Object.class);
 
             return m43;
@@ -282,7 +282,7 @@ public final class RuntimeEnv
 
                 Method mcid = java.io.ObjectStreamClass.class.getDeclaredMethod(
                         "getConstructorId", Class.class);
-                mcid.setAccessible(true);
+                ReflectAccessor.setAccessible(mcid);
                 holder[0] = (Number) mcid.invoke(null, Object.class);
 
                 return m;
@@ -376,7 +376,7 @@ public final class RuntimeEnv
         DefaultInstantiator(Constructor<T> constructor)
         {
             this.constructor = constructor;
-            constructor.setAccessible(true);
+            ReflectAccessor.setAccessible(constructor);
         }
 
         @Override

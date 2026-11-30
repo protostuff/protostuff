@@ -180,7 +180,7 @@ public final class RuntimeEnv
                 : null;
 
         if (newInstanceFromObjectInputStream != null)
-            newInstanceFromObjectInputStream.setAccessible(true);
+            ReflectAccessor.setAccessible(newInstanceFromObjectInputStream);
 
         Properties props = OBJECT_CONSTRUCTOR == null ? new Properties()
                 : System.getProperties();
@@ -351,7 +351,7 @@ public final class RuntimeEnv
         DefaultInstantiator(Constructor<T> constructor)
         {
             this.constructor = constructor;
-            constructor.setAccessible(true);
+            ReflectAccessor.setAccessible(constructor);
         }
 
         @Override
