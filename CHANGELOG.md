@@ -1,5 +1,6 @@
 protostuff-1.8.1-SNAPSHOT
 - fix NPE for `delegates` on arrays (Issue 336)
+- fix Bool varints not fully read by the input classes (Issue 382)
 
 protostuff-1.8.0 2022-03-12
 ===========================
