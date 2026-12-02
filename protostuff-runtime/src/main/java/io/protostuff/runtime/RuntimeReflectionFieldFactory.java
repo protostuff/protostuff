@@ -73,7 +73,7 @@ public final class RuntimeReflectionFieldFactory
                     f.getAnnotation(Tag.class))
             {
                 {
-                    f.setAccessible(true);
+                    ReflectAccessor.setAccessible(f);
                 }
 
                 public void mergeFrom(Input input, T message)
@@ -82,9 +82,9 @@ public final class RuntimeReflectionFieldFactory
                     try
                     {
                         if (primitive)
-                            f.setChar(message, (char) input.readUInt32());
+                            ReflectAccessor.set(f, message, (char) input.readUInt32());
                         else
-                            f.set(message, Character.valueOf((char) input
+                            ReflectAccessor.set(f, message, Character.valueOf((char) input
                                     .readUInt32()));
                     }
                     catch (IllegalAccessException e)
@@ -176,7 +176,7 @@ public final class RuntimeReflectionFieldFactory
                     f.getAnnotation(Tag.class))
             {
                 {
-                    f.setAccessible(true);
+                    ReflectAccessor.setAccessible(f);
                 }
 
                 @Override
@@ -186,9 +186,9 @@ public final class RuntimeReflectionFieldFactory
                     try
                     {
                         if (primitive)
-                            f.setShort(message, (short) input.readUInt32());
+                            ReflectAccessor.set(f, message, (short) input.readUInt32());
                         else
-                            f.set(message,
+                            ReflectAccessor.set(f, message,
                                     Short.valueOf((short) input.readUInt32()));
                     }
                     catch (IllegalAccessException e)
@@ -282,7 +282,7 @@ public final class RuntimeReflectionFieldFactory
                     f.getAnnotation(Tag.class))
             {
                 {
-                    f.setAccessible(true);
+                    ReflectAccessor.setAccessible(f);
                 }
 
                 public void mergeFrom(Input input, T message)
@@ -291,9 +291,9 @@ public final class RuntimeReflectionFieldFactory
                     try
                     {
                         if (primitive)
-                            f.setByte(message, (byte) input.readUInt32());
+                            ReflectAccessor.set(f, message, (byte) input.readUInt32());
                         else
-                            f.set(message,
+                            ReflectAccessor.set(f, message,
                                     Byte.valueOf((byte) input.readUInt32()));
                     }
                     catch (IllegalAccessException e)
@@ -385,7 +385,7 @@ public final class RuntimeReflectionFieldFactory
                     f.getAnnotation(Tag.class))
             {
                 {
-                    f.setAccessible(true);
+                    ReflectAccessor.setAccessible(f);
                 }
 
                 public void mergeFrom(Input input, T message)
@@ -394,9 +394,9 @@ public final class RuntimeReflectionFieldFactory
                     try
                     {
                         if (primitive)
-                            f.setInt(message, input.readInt32());
+                            ReflectAccessor.set(f, message, input.readInt32());
                         else
-                            f.set(message, Integer.valueOf(input.readInt32()));
+                            ReflectAccessor.set(f, message, Integer.valueOf(input.readInt32()));
                     }
                     catch (IllegalAccessException e)
                     {
@@ -486,7 +486,7 @@ public final class RuntimeReflectionFieldFactory
                     f.getAnnotation(Tag.class))
             {
                 {
-                    f.setAccessible(true);
+                    ReflectAccessor.setAccessible(f);
                 }
 
                 public void mergeFrom(Input input, T message)
@@ -495,9 +495,9 @@ public final class RuntimeReflectionFieldFactory
                     try
                     {
                         if (primitive)
-                            f.setLong(message, input.readInt64());
+                            ReflectAccessor.set(f, message, input.readInt64());
                         else
-                            f.set(message, Long.valueOf(input.readInt64()));
+                            ReflectAccessor.set(f, message, Long.valueOf(input.readInt64()));
                     }
                     catch (IllegalAccessException e)
                     {
@@ -587,7 +587,7 @@ public final class RuntimeReflectionFieldFactory
                     f.getAnnotation(Tag.class))
             {
                 {
-                    f.setAccessible(true);
+                    ReflectAccessor.setAccessible(f);
                 }
 
                 public void mergeFrom(Input input, T message)
@@ -596,9 +596,9 @@ public final class RuntimeReflectionFieldFactory
                     try
                     {
                         if (primitive)
-                            f.setFloat(message, input.readFloat());
+                            ReflectAccessor.set(f, message, input.readFloat());
                         else
-                            f.set(message, new Float(input.readFloat()));
+                            ReflectAccessor.set(f, message, new Float(input.readFloat()));
                     }
                     catch (IllegalAccessException e)
                     {
@@ -689,7 +689,7 @@ public final class RuntimeReflectionFieldFactory
                     f.getAnnotation(Tag.class))
             {
                 {
-                    f.setAccessible(true);
+                    ReflectAccessor.setAccessible(f);
                 }
 
                 public void mergeFrom(Input input, T message)
@@ -698,9 +698,9 @@ public final class RuntimeReflectionFieldFactory
                     try
                     {
                         if (primitive)
-                            f.setDouble(message, input.readDouble());
+                            ReflectAccessor.set(f, message, input.readDouble());
                         else
-                            f.set(message, new Double(input.readDouble()));
+                            ReflectAccessor.set(f, message, new Double(input.readDouble()));
                     }
                     catch (IllegalAccessException e)
                     {
@@ -791,7 +791,7 @@ public final class RuntimeReflectionFieldFactory
                     f.getAnnotation(Tag.class))
             {
                 {
-                    f.setAccessible(true);
+                    ReflectAccessor.setAccessible(f);
                 }
 
                 public void mergeFrom(Input input, T message)
@@ -800,9 +800,9 @@ public final class RuntimeReflectionFieldFactory
                     try
                     {
                         if (primitive)
-                            f.setBoolean(message, input.readBool());
+                            ReflectAccessor.set(f, message, input.readBool());
                         else
-                            f.set(message, input.readBool() ? Boolean.TRUE
+                            ReflectAccessor.set(f, message, input.readBool() ? Boolean.TRUE
                                     : Boolean.FALSE);
                     }
                     catch (IllegalAccessException e)
@@ -893,7 +893,7 @@ public final class RuntimeReflectionFieldFactory
                     f.getAnnotation(Tag.class))
             {
                 {
-                    f.setAccessible(true);
+                    ReflectAccessor.setAccessible(f);
                 }
 
                 public void mergeFrom(Input input, T message)
@@ -901,7 +901,7 @@ public final class RuntimeReflectionFieldFactory
                 {
                     try
                     {
-                        f.set(message, input.readString());
+                        ReflectAccessor.set(f, message, input.readString());
                     }
                     catch (IllegalAccessException e)
                     {
@@ -984,7 +984,7 @@ public final class RuntimeReflectionFieldFactory
                     f.getAnnotation(Tag.class))
             {
                 {
-                    f.setAccessible(true);
+                    ReflectAccessor.setAccessible(f);
                 }
 
                 @Override
@@ -993,7 +993,7 @@ public final class RuntimeReflectionFieldFactory
                 {
                     try
                     {
-                        f.set(message, input.readBytes());
+                        ReflectAccessor.set(f, message, input.readBytes());
                     }
                     catch (IllegalAccessException e)
                     {
@@ -1078,7 +1078,7 @@ public final class RuntimeReflectionFieldFactory
                     f.getAnnotation(Tag.class))
             {
                 {
-                    f.setAccessible(true);
+                    ReflectAccessor.setAccessible(f);
                 }
 
                 public void mergeFrom(Input input, T message)
@@ -1086,7 +1086,7 @@ public final class RuntimeReflectionFieldFactory
                 {
                     try
                     {
-                        f.set(message, input.readByteArray());
+                        ReflectAccessor.set(f, message, input.readByteArray());
                     }
                     catch (IllegalAccessException e)
                     {
@@ -1172,7 +1172,7 @@ public final class RuntimeReflectionFieldFactory
                     f.getAnnotation(Tag.class))
             {
                 {
-                    f.setAccessible(true);
+                    ReflectAccessor.setAccessible(f);
                 }
 
                 public void mergeFrom(Input input, T message)
@@ -1180,7 +1180,7 @@ public final class RuntimeReflectionFieldFactory
                 {
                     try
                     {
-                        f.set(message, eio.readFrom(input));
+                        ReflectAccessor.set(f, message, eio.readFrom(input));
                     }
                     catch (IllegalAccessException e)
                     {
@@ -1270,7 +1270,7 @@ public final class RuntimeReflectionFieldFactory
                     number, name, false, f.getAnnotation(Tag.class))
             {
                 {
-                    f.setAccessible(true);
+                    ReflectAccessor.setAccessible(f);
                 }
 
                 public void mergeFrom(Input input, T message)
@@ -1278,7 +1278,7 @@ public final class RuntimeReflectionFieldFactory
                 {
                     try
                     {
-                        f.set(message,
+                        ReflectAccessor.set(f, message,
                                 input.mergeObject(f.get(message), getSchema()));
                     }
                     catch (IllegalAccessException e)
@@ -1375,7 +1375,7 @@ public final class RuntimeReflectionFieldFactory
                     f.getAnnotation(Tag.class), strategy)
             {
                 {
-                    f.setAccessible(true);
+                    ReflectAccessor.setAccessible(f);
                 }
 
                 public void mergeFrom(Input input, T message)
@@ -1388,7 +1388,7 @@ public final class RuntimeReflectionFieldFactory
                         // a reference from polymorphic+cyclic graph deser
                         try
                         {
-                            f.set(message, value);
+                            ReflectAccessor.set(f, message, value);
                         }
                         catch (IllegalAccessException e)
                         {
@@ -1447,7 +1447,7 @@ public final class RuntimeReflectionFieldFactory
                         }
 
                         schema.mergeFrom(input, value);
-                        f.set(message, value);
+                        ReflectAccessor.set(f, message, value);
                     }
                     catch (IllegalAccessException e)
                     {
@@ -1518,7 +1518,7 @@ public final class RuntimeReflectionFieldFactory
                     strategy)
             {
                 {
-                    f.setAccessible(true);
+                    ReflectAccessor.setAccessible(f);
                 }
 
                 public void mergeFrom(Input input, T message)
@@ -1531,7 +1531,7 @@ public final class RuntimeReflectionFieldFactory
                         // a reference from polymorphic+cyclic graph deser
                         try
                         {
-                            f.set(message, value);
+                            ReflectAccessor.set(f, message, value);
                         }
                         catch (IllegalAccessException e)
                         {
@@ -1576,7 +1576,7 @@ public final class RuntimeReflectionFieldFactory
                 {
                     try
                     {
-                        f.set(message, value);
+                        ReflectAccessor.set(f, message, value);
                     }
                     catch (IllegalAccessException e)
                     {
@@ -1640,7 +1640,7 @@ public final class RuntimeReflectionFieldFactory
                     f.getAnnotation(Tag.class))
             {
                 {
-                    f.setAccessible(true);
+                    ReflectAccessor.setAccessible(f);
                 }
 
                 public void mergeFrom(Input input, T message)
@@ -1648,7 +1648,7 @@ public final class RuntimeReflectionFieldFactory
                 {
                     try
                     {
-                        f.set(message, new BigDecimal(input.readString()));
+                        ReflectAccessor.set(f, message, new BigDecimal(input.readString()));
                     }
                     catch (IllegalAccessException e)
                     {
@@ -1731,7 +1731,7 @@ public final class RuntimeReflectionFieldFactory
                     f.getAnnotation(Tag.class))
             {
                 {
-                    f.setAccessible(true);
+                    ReflectAccessor.setAccessible(f);
                 }
 
                 public void mergeFrom(Input input, T message)
@@ -1739,7 +1739,7 @@ public final class RuntimeReflectionFieldFactory
                 {
                     try
                     {
-                        f.set(message, new BigInteger(input.readByteArray()));
+                        ReflectAccessor.set(f, message, new BigInteger(input.readByteArray()));
                     }
                     catch (IllegalAccessException e)
                     {
@@ -1823,7 +1823,7 @@ public final class RuntimeReflectionFieldFactory
                     f.getAnnotation(Tag.class))
             {
                 {
-                    f.setAccessible(true);
+                    ReflectAccessor.setAccessible(f);
                 }
 
                 public void mergeFrom(Input input, T message)
@@ -1831,7 +1831,7 @@ public final class RuntimeReflectionFieldFactory
                 {
                     try
                     {
-                        f.set(message, new Date(input.readFixed64()));
+                        ReflectAccessor.set(f, message, new Date(input.readFixed64()));
                     }
                     catch (IllegalAccessException e)
                     {
@@ -1918,7 +1918,7 @@ public final class RuntimeReflectionFieldFactory
                     f.getAnnotation(Tag.class))
             {
                 {
-                    f.setAccessible(true);
+                    ReflectAccessor.setAccessible(f);
                 }
 
                 @Override
@@ -1929,7 +1929,7 @@ public final class RuntimeReflectionFieldFactory
 
                     try
                     {
-                        f.set(message, value);
+                        ReflectAccessor.set(f, message, value);
                     }
                     catch (IllegalAccessException e)
                     {

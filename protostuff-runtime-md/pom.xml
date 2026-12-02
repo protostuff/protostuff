@@ -127,6 +127,18 @@
       <artifactId>protostuff-collectionschema</artifactId>
       <version>${project.version}</version>
     </dependency>
+    <dependency>
+      <groupId>org.burningwave</groupId>
+      <artifactId>reflection</artifactId>
+      <version>4.6.0</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.github.toolfactory</groupId>
+      <artifactId>jvm-driver</artifactId>
+      <version>10.1.1</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
 </project>

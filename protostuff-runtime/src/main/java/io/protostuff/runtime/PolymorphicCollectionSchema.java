@@ -228,29 +228,29 @@ public abstract class PolymorphicCollectionSchema extends PolymorphicSchema
 
         // field accessors
 
-        fSingletonSet_element.setAccessible(true);
+        ReflectAccessor.setAccessible(fSingletonSet_element);
 
-        fSingletonList_element.setAccessible(true);
+        ReflectAccessor.setAccessible(fSingletonList_element);
 
-        fSetFromMap_m.setAccessible(true);
-        fSetFromMap_s.setAccessible(true);
+        ReflectAccessor.setAccessible(fSetFromMap_m);
+        ReflectAccessor.setAccessible(fSetFromMap_s);
 
-        fCopiesList_n.setAccessible(true);
-        fCopiesList_element.setAccessible(true);
+        ReflectAccessor.setAccessible(fCopiesList_n);
+        ReflectAccessor.setAccessible(fCopiesList_element);
 
-        fUnmodifiableCollection_c.setAccessible(true);
-        fUnmodifiableSortedSet_ss.setAccessible(true);
-        fUnmodifiableList_list.setAccessible(true);
+        ReflectAccessor.setAccessible(fUnmodifiableCollection_c);
+        ReflectAccessor.setAccessible(fUnmodifiableSortedSet_ss);
+        ReflectAccessor.setAccessible(fUnmodifiableList_list);
 
-        fSynchronizedCollection_c.setAccessible(true);
-        fSynchronizedCollection_mutex.setAccessible(true);
-        fSynchronizedSortedSet_ss.setAccessible(true);
-        fSynchronizedList_list.setAccessible(true);
+        ReflectAccessor.setAccessible(fSynchronizedCollection_c);
+        ReflectAccessor.setAccessible(fSynchronizedCollection_mutex);
+        ReflectAccessor.setAccessible(fSynchronizedSortedSet_ss);
+        ReflectAccessor.setAccessible(fSynchronizedList_list);
 
-        fCheckedCollection_c.setAccessible(true);
-        fCheckedCollection_type.setAccessible(true);
-        fCheckedSortedSet_ss.setAccessible(true);
-        fCheckedList_list.setAccessible(true);
+        ReflectAccessor.setAccessible(fCheckedCollection_c);
+        ReflectAccessor.setAccessible(fCheckedCollection_type);
+        ReflectAccessor.setAccessible(fCheckedSortedSet_ss);
+        ReflectAccessor.setAccessible(fCheckedList_list);
 
         // instantiators
 
@@ -883,7 +883,7 @@ public abstract class PolymorphicCollectionSchema extends PolymorphicSchema
 
                 try
                 {
-                    fSingletonSet_element.set(collection, element);
+                    ReflectAccessor.set(fSingletonSet_element, collection, element);
                 }
                 catch (IllegalAccessException e)
                 {
@@ -927,7 +927,7 @@ public abstract class PolymorphicCollectionSchema extends PolymorphicSchema
 
                 try
                 {
-                    fSingletonList_element.set(collection, element);
+                    ReflectAccessor.set(fSingletonList_element, collection, element);
                 }
                 catch (IllegalAccessException e)
                 {
@@ -959,8 +959,8 @@ public abstract class PolymorphicCollectionSchema extends PolymorphicSchema
 
                 try
                 {
-                    fSetFromMap_m.set(collection, m);
-                    fSetFromMap_s.set(collection, ((Map<?, ?>) m).keySet());
+                    ReflectAccessor.set(fSetFromMap_m, collection, m);
+                    ReflectAccessor.set(fSetFromMap_s, collection, ((Map<?, ?>) m).keySet());
                 }
                 catch (IllegalAccessException e)
                 {
@@ -998,7 +998,7 @@ public abstract class PolymorphicCollectionSchema extends PolymorphicSchema
                     // null element
                     try
                     {
-                        fCopiesList_n.setInt(collection, n);
+                        ReflectAccessor.set(fCopiesList_n, collection, n);
                     }
                     catch (IllegalAccessException e)
                     {
@@ -1022,8 +1022,8 @@ public abstract class PolymorphicCollectionSchema extends PolymorphicSchema
 
                 try
                 {
-                    fCopiesList_n.setInt(collection, n);
-                    fCopiesList_element.set(collection, element);
+                    ReflectAccessor.set(fCopiesList_n, collection, n);
+                    ReflectAccessor.set(fCopiesList_element, collection, element);
                 }
                 catch (IllegalAccessException e)
                 {
@@ -1171,13 +1171,13 @@ public abstract class PolymorphicCollectionSchema extends PolymorphicSchema
             c = wrapper.value;
         try
         {
-            fUnmodifiableCollection_c.set(collection, c);
+            ReflectAccessor.set(fUnmodifiableCollection_c, collection, c);
 
             if (ss)
-                fUnmodifiableSortedSet_ss.set(collection, c);
+                ReflectAccessor.set(fUnmodifiableSortedSet_ss, collection, c);
 
             if (list)
-                fUnmodifiableList_list.set(collection, c);
+                ReflectAccessor.set(fUnmodifiableList_list, collection, c);
         }
         catch (IllegalAccessException e)
         {
@@ -1208,15 +1208,15 @@ public abstract class PolymorphicCollectionSchema extends PolymorphicSchema
             c = wrapper.value;
         try
         {
-            fSynchronizedCollection_c.set(collection, c);
+            ReflectAccessor.set(fSynchronizedCollection_c, collection, c);
             // mutex is the object itself.
-            fSynchronizedCollection_mutex.set(collection, collection);
+            ReflectAccessor.set(fSynchronizedCollection_mutex, collection, collection);
 
             if (ss)
-                fSynchronizedSortedSet_ss.set(collection, c);
+                ReflectAccessor.set(fSynchronizedSortedSet_ss, collection, c);
 
             if (list)
-                fSynchronizedList_list.set(collection, c);
+                ReflectAccessor.set(fSynchronizedList_list, collection, c);
         }
         catch (IllegalAccessException e)
         {
@@ -1254,14 +1254,14 @@ public abstract class PolymorphicCollectionSchema extends PolymorphicSchema
             type = wrapper.value;
         try
         {
-            fCheckedCollection_c.set(collection, c);
-            fCheckedCollection_type.set(collection, type);
+            ReflectAccessor.set(fCheckedCollection_c, collection, c);
+            ReflectAccessor.set(fCheckedCollection_type, collection, type);
 
             if (ss)
-                fCheckedSortedSet_ss.set(collection, c);
+                ReflectAccessor.set(fCheckedSortedSet_ss, collection, c);
 
             if (list)
-                fCheckedList_list.set(collection, c);
+                ReflectAccessor.set(fCheckedList_list, collection, c);
         }
         catch (IllegalAccessException e)
         {
