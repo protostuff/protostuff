@@ -611,6 +611,7 @@ public class CollectionTest
             assertEquals(bb1[i], bb2[i]);
     }
 
+    @Test
     public void testAA() throws IOException
     {
         AA aa = new AA();
