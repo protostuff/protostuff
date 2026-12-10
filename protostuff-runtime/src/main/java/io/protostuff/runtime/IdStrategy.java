@@ -1893,7 +1893,7 @@ public abstract class IdStrategy
             try
             {
                 Constructor<T> constructor = clazz.getDeclaredConstructor();
-                constructor.setAccessible(true);
+                ReflectAccessor.setAccessible(constructor);
                 return constructor.newInstance();
             }
             catch (NoSuchMethodException ne)

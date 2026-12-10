@@ -64,7 +64,7 @@ public abstract class PolymorphicThrowableSchema extends PolymorphicSchema
             try
             {
                 cause = Throwable.class.getDeclaredField("cause");
-                cause.setAccessible(true);
+                ReflectAccessor.setAccessible(cause);
             }
             catch (Exception e)
             {
@@ -246,7 +246,7 @@ public abstract class PolymorphicThrowableSchema extends PolymorphicSchema
                 // so we set it here manually for correctness
                 try
                 {
-                    __cause.set(pojo, cause);
+                    ReflectAccessor.set(__cause, pojo, cause);
                 }
                 catch (IllegalAccessException e)
                 {

@@ -52,9 +52,9 @@ public abstract class EnumIO<E extends Enum<E>> implements
         try
         {
             keyTypeFromMap = EnumMap.class.getDeclaredField("keyType");
-            keyTypeFromMap.setAccessible(true);
+            ReflectAccessor.setAccessible(keyTypeFromMap);
             valueTypeFromSet = EnumSet.class.getDeclaredField("elementType");
-            valueTypeFromSet.setAccessible(true);
+            ReflectAccessor.setAccessible(valueTypeFromSet);
             success = true;
         }
         catch (Exception e)

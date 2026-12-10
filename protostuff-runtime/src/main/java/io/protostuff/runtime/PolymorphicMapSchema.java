@@ -159,20 +159,20 @@ public abstract class PolymorphicMapSchema extends PolymorphicSchema
             throw new RuntimeException(e);
         }
 
-        fSingletonMap_k.setAccessible(true);
-        fSingletonMap_v.setAccessible(true);
+        ReflectAccessor.setAccessible(fSingletonMap_k);
+        ReflectAccessor.setAccessible(fSingletonMap_v);
 
-        fUnmodifiableMap_m.setAccessible(true);
-        fUnmodifiableSortedMap_sm.setAccessible(true);
+        ReflectAccessor.setAccessible(fUnmodifiableMap_m);
+        ReflectAccessor.setAccessible(fUnmodifiableSortedMap_sm);
 
-        fSynchronizedMap_m.setAccessible(true);
-        fSynchronizedSortedMap_sm.setAccessible(true);
-        fSynchronizedMap_mutex.setAccessible(true);
+        ReflectAccessor.setAccessible(fSynchronizedMap_m);
+        ReflectAccessor.setAccessible(fSynchronizedSortedMap_sm);
+        ReflectAccessor.setAccessible(fSynchronizedMap_mutex);
 
-        fCheckedMap_m.setAccessible(true);
-        fCheckedSortedMap_sm.setAccessible(true);
-        fCheckedMap_keyType.setAccessible(true);
-        fCheckedMap_valueType.setAccessible(true);
+        ReflectAccessor.setAccessible(fCheckedMap_m);
+        ReflectAccessor.setAccessible(fCheckedSortedMap_sm);
+        ReflectAccessor.setAccessible(fCheckedMap_keyType);
+        ReflectAccessor.setAccessible(fCheckedMap_valueType);
     }
 
     private static Class<?> map(String className, int id)
@@ -664,7 +664,7 @@ public abstract class PolymorphicMapSchema extends PolymorphicSchema
 
                 try
                 {
-                    fSingletonMap_v.set(map, v);
+                    ReflectAccessor.set(fSingletonMap_v, map, v);
                 }
                 catch (IllegalAccessException e)
                 {
@@ -695,7 +695,7 @@ public abstract class PolymorphicMapSchema extends PolymorphicSchema
                 // key exists but null value
                 try
                 {
-                    fSingletonMap_k.set(map, k);
+                    ReflectAccessor.set(fSingletonMap_k, map, k);
                 }
                 catch (IllegalAccessException e)
                 {
@@ -720,8 +720,8 @@ public abstract class PolymorphicMapSchema extends PolymorphicSchema
 
         try
         {
-            fSingletonMap_k.set(map, k);
-            fSingletonMap_v.set(map, v);
+            ReflectAccessor.set(fSingletonMap_k, map, k);
+            ReflectAccessor.set(fSingletonMap_v, map, v);
         }
         catch (IllegalAccessException e)
         {
@@ -754,10 +754,10 @@ public abstract class PolymorphicMapSchema extends PolymorphicSchema
             m = wrapper.value;
         try
         {
-            fUnmodifiableMap_m.set(map, m);
+            ReflectAccessor.set(fUnmodifiableMap_m, map, m);
 
             if (sm)
-                fUnmodifiableSortedMap_sm.set(map, m);
+                ReflectAccessor.set(fUnmodifiableSortedMap_sm, map, m);
         }
         catch (IllegalAccessException e)
         {
@@ -787,11 +787,11 @@ public abstract class PolymorphicMapSchema extends PolymorphicSchema
             m = wrapper.value;
         try
         {
-            fSynchronizedMap_m.set(map, m);
-            fSynchronizedMap_mutex.set(map, map);
+            ReflectAccessor.set(fSynchronizedMap_m, map, m);
+            ReflectAccessor.set(fSynchronizedMap_mutex, map, map);
 
             if (sm)
-                fSynchronizedSortedMap_sm.set(map, m);
+                ReflectAccessor.set(fSynchronizedSortedMap_sm, map, m);
         }
         catch (IllegalAccessException e)
         {
@@ -836,12 +836,12 @@ public abstract class PolymorphicMapSchema extends PolymorphicSchema
 
         try
         {
-            fCheckedMap_m.set(map, m);
-            fCheckedMap_keyType.set(map, keyType);
-            fCheckedMap_valueType.set(map, valueType);
+            ReflectAccessor.set(fCheckedMap_m, map, m);
+            ReflectAccessor.set(fCheckedMap_keyType, map, keyType);
+            ReflectAccessor.set(fCheckedMap_valueType, map, valueType);
 
             if (sm)
-                fCheckedSortedMap_sm.set(map, m);
+                ReflectAccessor.set(fCheckedSortedMap_sm, map, m);
         }
         catch (IllegalAccessException e)
         {
