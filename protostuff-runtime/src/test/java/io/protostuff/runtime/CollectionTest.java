@@ -643,13 +643,11 @@ public class CollectionTest
         assertEquals(aa.map.size(), result.map.size());
         assertEquals(aa.map.get("o1").length, result.map.get("o1").length);
         assertEquals(aa.map.get("o2").length, result.map.get("o2").length);
-        Iterator<Map.Entry<String, BB[]>> it1 = aa.map.entrySet().iterator();
-        Iterator<Map.Entry<String, BB[]>> it2 = result.map.entrySet().iterator();
-        for (int i = 0, len = aa.map.size(); i < len; i++)
+        // HashMap iteration order is unspecified, so compare the entries by key, not by position
+        for (Map.Entry<String, BB[]> e1 : aa.map.entrySet())
         {
-            Map.Entry<String, BB[]> e1 = it1.next(), e2 = it2.next();
-            assertEquals(e1.getKey(), e2.getKey());
-            assertArrayEquals(e1.getValue(), e2.getValue());
+            assertTrue(result.map.containsKey(e1.getKey()));
+            assertArrayEquals(e1.getValue(), result.map.get(e1.getKey()));
         }
 
         assertEquals(aa.map2.size(), result.map2.size());
