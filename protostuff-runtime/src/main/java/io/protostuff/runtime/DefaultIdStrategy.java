@@ -407,7 +407,10 @@ public final class DefaultIdStrategy extends IdStrategy
             }
             else
             {
-                factory = new RuntimeMapFactory(RuntimeEnv.loadClass(className));
+                final Class<?> mapClass = RuntimeEnv.loadClass(className);
+                factory = isImmutableJdkMap(mapClass) ?
+                        MapSchema.MessageFactories.Map :
+                        new RuntimeMapFactory(mapClass);
                 MapSchema.MessageFactory f = mapMapping.putIfAbsent(className,
                         factory);
                 if (f != null)
@@ -416,6 +419,19 @@ public final class DefaultIdStrategy extends IdStrategy
         }
 
         return factory;
+    }
+
+    /**
+     * Returns true if the class is one of the JDK's internal immutable
+     * implementations (the classes returned by {@code Map.of}). Instances
+     * of those classes cannot be populated after allocation, so a standard
+     * mutable map is used instead, the same substitution
+     * {@link MapSchema.MessageFactories#Map} applies for the
+     * {@code java.util.Map} interface.
+     */
+    private static boolean isImmutableJdkMap(Class<?> mapClass)
+    {
+        return mapClass.getName().startsWith("java.util.ImmutableCollections$");
     }
 
     @Override
