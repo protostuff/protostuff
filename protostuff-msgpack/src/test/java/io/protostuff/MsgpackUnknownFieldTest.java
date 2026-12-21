@@ -117,16 +117,23 @@ public class MsgpackUnknownFieldTest
         Assert.assertTrue(Arrays.equals(fixtureExtended.field3, instance.field3));
     }
 
+    // Explicit tags: without them RuntimeSchema numbers the fields in getDeclaredFields() order, which the JVM does
+    // not specify, so in numeric mode the writer (TestMessageExtended) and the reader (TestMessage) can disagree.
     static class TestMessage
     {
+        @Tag(1)
         public int field1;
+        @Tag(2)
         public String field2;
     }
 
     static class TestMessageExtended
     {
+        @Tag(1)
         public int field1;
+        @Tag(2)
         public String field2;
+        @Tag(3)
         public byte[] field3;
     }
 }
