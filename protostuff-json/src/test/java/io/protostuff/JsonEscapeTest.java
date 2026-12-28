@@ -14,7 +14,9 @@
 
 package io.protostuff;
 
+import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 import io.protostuff.StringSerializer.STRING;
 
@@ -28,6 +30,11 @@ public class JsonEscapeTest extends AbstractTest
 {
 
     static final String ESCAPE_TARGET = "a\u0008\u0009\u000B\r\n\f\t\b\"\\";
+
+    // 2-byte, 3-byte and 4-byte (surrogate pair) utf8 chars mixed with chars that need escaping
+    static final String NON_ASCII_TARGET = "a\u00E9\"\u20AC\n\uD83D\uDE00\\b";
+
+    static final String NON_ASCII_JSON = "{\"someInt\":1,\"someString\":\"a\u00E9\\\"\u20AC\\n\uD83D\uDE00\\\\b\"}";
 
     public void testFoo() throws Exception
     {
@@ -92,6 +99,50 @@ public class JsonEscapeTest extends AbstractTest
 
         System.err.println(strJson);
         System.err.println(strJson2);
+    }
+
+    public void testNonAsciiString() throws Exception
+    {
+        Bar bar = new Bar();
+        bar.setSomeInt(1);
+        bar.setSomeString(NON_ASCII_TARGET);
+
+        byte[] expected = NON_ASCII_JSON.getBytes("UTF-8");
+
+        byte[] json = JsonXIOUtil.toByteArray(bar, bar.cachedSchema(), false, buf());
+
+        assertEquals(NON_ASCII_JSON, new String(json, "UTF-8"));
+        assertTrue(Arrays.equals(expected, json));
+
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        JsonXIOUtil.writeTo(out, bar, bar.cachedSchema(), false, buf());
+        assertTrue(Arrays.equals(expected, out.toByteArray()));
+
+        Bar parsedBar = new Bar();
+        JsonIOUtil.mergeFrom(json, parsedBar, parsedBar.cachedSchema(), false);
+        assertEquals(NON_ASCII_TARGET, parsedBar.getSomeString());
+    }
+
+    public void testNonAsciiStringFromPipe() throws Exception
+    {
+        Bar bar = new Bar();
+        bar.setSomeInt(1);
+        bar.setSomeString(NON_ASCII_TARGET);
+
+        byte[] protostuff = ProtostuffIOUtil.toByteArray(bar, bar.cachedSchema(), buf());
+
+        byte[] json = JsonIOUtil.toByteArray(ProtostuffIOUtil.newPipe(protostuff),
+                Bar.getPipeSchema(), false);
+
+        byte[] json2 = JsonXIOUtil.toByteArray(ProtostuffIOUtil.newPipe(protostuff),
+                Bar.getPipeSchema(), false, buf());
+
+        assertEquals(new String(json, "UTF-8"), new String(json2, "UTF-8"));
+        assertTrue(Arrays.equals(json, json2));
+
+        Bar parsedBar = new Bar();
+        JsonIOUtil.mergeFrom(json2, parsedBar, parsedBar.cachedSchema(), false);
+        assertEquals(NON_ASCII_TARGET, parsedBar.getSomeString());
     }
 
 }
