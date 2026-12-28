@@ -684,8 +684,11 @@ public final class JsonXOutput extends WriteSession implements Output, StatefulO
         for (int i = 0; i < inLen; i++)
         {
             final byte b = input[inStart++];
-            if (b > 0x7f)
+            if (b < 0)
+            {
+                // part of a multi-byte utf8 char, nothing to escape
                 continue;
+            }
 
             // ascii
             final int escape = sOutputEscapes[b];
@@ -832,6 +835,28 @@ public final class JsonXOutput extends WriteSession implements Output, StatefulO
                 buffer[offset++] = (byte) (0xC0 | ((c >> 6) & 0x1F));
                 buffer[offset++] = (byte) (0x80 | ((c >> 0) & 0x3F));
                 size++;
+            }
+            else if (Character.isHighSurrogate(c) && i + 1 < len
+                    && Character.isLowSurrogate(str.charAt(i + 1)))
+            {
+                // We have a surrogate pair, so use the 4-byte encoding.
+                if (offset + 4 > limit)
+                {
+                    lb.offset = offset;
+                    lb = sink.drain(session, lb);
+                    offset = lb.offset;
+                    buffer = lb.buffer;
+                    limit = buffer.length;
+                }
+
+                final int codePoint = Character.toCodePoint(c, str.charAt(++i));
+
+                buffer[offset++] = (byte) (0xF0 | ((codePoint >> 18) & 0x07));
+                buffer[offset++] = (byte) (0x80 | ((codePoint >> 12) & 0x3F));
+                buffer[offset++] = (byte) (0x80 | ((codePoint >> 6) & 0x3F));
+                buffer[offset++] = (byte) (0x80 | ((codePoint >> 0) & 0x3F));
+                // the pair was counted as 2 chars
+                size += 2;
             }
             else
             {
