@@ -101,6 +101,16 @@ Use it:
 Schema<Foo> schema = RuntimeSchema.getSchema(Foo.class, STRATEGY);
 ```
 
+With the default runtime schema, a `List<String>` containing `["A", null, null, "B"]`
+round-trips as `["A", "B"]`. Enabling `protostuff.runtime.preserve_null_elements`
+(`IdStrategy.PRESERVE_NULL_ELEMENTS`) keeps both nulls in binary formats.
+A null `String` field or a null list field is still omitted.
+
+This option also enables `IdStrategy.COLLECTION_SCHEMA_ON_REPEATED_FIELDS`.
+The collection schema writes a count for each run of consecutive nulls.
+The collection wrapper can add bytes even when all elements are non-null.
+Use the same collection settings when writing and reading data.
+
 Questions/Concerns/Suggestions
 ------------------------------
 
